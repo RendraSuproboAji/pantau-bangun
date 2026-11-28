@@ -55,7 +55,9 @@ export function BudgetVsActualChart({
     const realisasiJt = Math.round((directSpend / 1_000_000) * 10) / 10;
 
     // Short label for mobile Y-Axis
-    const shortTitle = stg.name.replace('Pekerjaan ', '').slice(0, 14);
+    const cleanName = stg.name.replace('Pekerjaan ', '');
+    const shortTitle =
+      cleanName.length > 12 ? `${cleanName.slice(0, 11).trimEnd()}…` : cleanName;
 
     return {
       stageId: stg.id,
@@ -77,20 +79,20 @@ export function BudgetVsActualChart({
   return (
     <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
       {/* Header Info */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-2">
-        <div>
+      <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-100 mb-2">
+        <div className="min-w-0">
           <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-            Serapan Biaya per Tahap WBS
+            Kas Keluar per Tahap WBS
           </span>
-          <div className="text-lg font-bold font-mono text-slate-900 mt-0.5">
-            {formatRupiah(totalApprovedSpend)}{' '}
-            <span className="text-xs font-normal text-slate-400">
-              / {formatRupiah(totalRAB)}
-            </span>
+          <div className="text-lg font-bold font-mono text-slate-900 mt-0.5 leading-tight">
+            {formatRupiah(totalApprovedSpend)}
+          </div>
+          <div className="text-[11px] text-slate-400">
+            dari RAB {formatRupiah(totalRAB)} (termasuk DP & termin)
           </div>
         </div>
-        <div className="text-right">
-          <span className="text-xs px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-bold font-mono border border-blue-200">
+        <div className="text-right shrink-0">
+          <span className="whitespace-nowrap text-xs px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-bold font-mono border border-blue-200">
             {serapanPct}% Terpakai
           </span>
         </div>
@@ -126,7 +128,7 @@ export function BudgetVsActualChart({
                 fontSize={10}
                 tickLine={false}
                 axisLine={false}
-                width={85}
+                width={92}
               />
               <Tooltip
                 content={({ active, payload }) => {

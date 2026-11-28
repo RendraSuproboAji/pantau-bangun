@@ -25,6 +25,25 @@ Dalam praktik pembangunan rumah di Indonesia (baik sistem **Borongan Penuh**, **
 | **[03 - Behavioral UML 2.0+ Diagrams](docs/03-behavioral-diagrams.md)** | • 5 Sequence Diagrams (Laporan Harian, Termin, Snag List, Change Order, BAST & Retensi)<br>• 2 Communication Diagrams (Evaluasi Progres & Kalkulasi EVM SPI/CPI)<br>• 5 State Machine Diagrams (Project w/ Retention, Milestone, Termin, Issue, Change Order)<br>• Timing Diagram Multi-Lifeline, Kurva-S Progres, & Kurva Realisasi Anggaran |
 | **[04 - Aturan Bisnis, Formula EVM, & Matriks RBAC](docs/04-aturan-bisnis-dan-metrik.md)** | • Formula Progres Tertimbang & Earned Value Management (PV, EV, AC, SPI, CPI)<br>• Kebijakan Change Order & Masa Retensi (BAST 1 -> BAST 2)<br>• Matriks Hak Akses (RBAC) Homeowner vs Kontraktor/Mandor vs Pengawas<br>• Persyaratan Non-Fungsional (Keamanan, Audit Trail, Performa, Backup) |
 | **[05 - Laporan Validasi terhadap Platform Aktual](docs/05-laporan-validasi-platform.md)** | • Audit & Gap Analysis terhadap kode sumber aktual Next.js 15 + TypeScript (`src/`)<br>• Pemetaan entitas aktual (WBS/AHSP, AI VLM Inspector, EWS Amortisasi DP, Payroll, SOS Material)<br>• Component & Sequence Diagram tervalidasi (*As-Is* MVP vs *To-Be* Produksi) |
+| **[06 - Review Ulang, Uji E2E, & Audit Mobile-First](docs/06-review-e2e-mobile-first.md)** | • Temuan & perbaikan bug hasil review (Nov 2026)<br>• Cakupan uji E2E Playwright di 2 profil ponsel (Android 412 px & 375 px)<br>• Galeri screenshot seluruh alur Owner & Mandor<br>• Daftar celah yang belum ditangani (RBAC server, penyimpanan API key, persistensi) |
+
+---
+
+## Menjalankan Aplikasi & Pengujian
+
+```bash
+npm install
+npm run dev          # http://localhost:3000 — buka di ponsel / mode perangkat DevTools
+npm test             # unit & integration test (Vitest)
+npm run build        # build produksi
+npm run test:e2e     # E2E Playwright mobile (butuh build), screenshot → docs/screenshots/
+```
+
+<p align="center">
+  <img src="docs/screenshots/01-login-pemilik.png" width="200">
+  <img src="docs/screenshots/03-owner-beranda.png" width="200">
+  <img src="docs/screenshots/20-mandor-beranda.png" width="200">
+</p>
 
 ---
 

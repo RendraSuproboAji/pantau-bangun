@@ -68,7 +68,7 @@ export function MaterialRequisitionCard({
           onClick={() => setShowForm(!showForm)}
           className="px-2.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow-sm transition"
         >
-          <Plus className="w-3.5 h-3.5" />
+          <Plus className="whitespace-nowrap shrink-0 w-3.5 h-3.5" />
           + Order
         </button>
       </div>

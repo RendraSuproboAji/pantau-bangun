@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Palette, CheckCircle, AlertTriangle, ArrowRight } from 'lucide-react';
 import { MaterialSelectionItem } from '@/domain/types';
+import { SafeImage } from '@/components/ui/SafeImage';
 
 interface MaterialSelectionSheetProps {
   selections: MaterialSelectionItem[];
@@ -71,7 +72,7 @@ export function MaterialSelectionSheet({
             >
               {/* Product Photo & Header */}
               <div className="relative h-28 w-full bg-slate-100 overflow-hidden">
-                <img
+                <SafeImage
                   src={item.photoUrl}
                   alt={item.name}
                   className="w-full h-full object-cover"

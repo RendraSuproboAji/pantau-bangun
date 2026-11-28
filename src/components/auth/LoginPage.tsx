@@ -23,6 +23,7 @@ import {
 import { ScenarioId } from '@/domain/scenario-presets';
 import { UserRole } from '@/domain/types';
 import { AdminSettingsModal } from '@/components/admin/AdminSettingsModal';
+import { SafeImage, initialsOf } from '@/components/ui/SafeImage';
 
 interface LoginPageProps {
   onLogin: (
@@ -134,9 +135,10 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
-                        <img
+                        <SafeImage
                           src={owner.avatarUrl}
                           alt={owner.name}
+                          fallbackLabel={initialsOf(owner.name)}
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -145,7 +147,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                           {owner.name}
                         </h3>
                         <p className="text-[11px] text-slate-500">
-                          {owner.profession} â€¢ {owner.age} thn
+                          {owner.profession} • {owner.age} thn
                         </p>
                       </div>
                     </div>
@@ -177,12 +179,12 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                     <div className="flex items-center gap-1 text-[11px] text-slate-500">
                       <MapPin className="w-3 h-3 text-slate-400" />
                       <span>{owner.location}</span>
-                      <span>â€¢ Pelaksana: {owner.assignedMandor}</span>
+                      <span>• Pelaksana: {owner.assignedMandor}</span>
                     </div>
                   </div>
 
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    ðŸ’¡ <strong>Studi Kasus:</strong> {owner.description}
+                    💡 <strong>Studi Kasus:</strong> {owner.description}
                   </p>
 
                   {/* Action Button */}
@@ -231,9 +233,10 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
-                        <img
+                        <SafeImage
                           src={mandor.avatarUrl}
                           alt={mandor.name}
+                          fallbackLabel={initialsOf(mandor.name)}
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -242,7 +245,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                           {mandor.name}
                         </h3>
                         <p className="text-[11px] text-slate-500">
-                          Pengalaman {mandor.yearsExperience} thn â€¢ {mandor.specialty}
+                          Pengalaman {mandor.yearsExperience} thn • {mandor.specialty}
                         </p>
                       </div>
                     </div>
@@ -252,7 +255,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                   <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs space-y-1.5">
                     <div className="flex items-center justify-between">
                       <p className="font-bold text-slate-800 leading-snug">
-                        ðŸ—ï¸ {mandor.assignedProjectName}
+                        🏗️ {mandor.assignedProjectName}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
@@ -260,7 +263,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                         Pemilik: <strong>{mandor.assignedOwnerName}</strong>
                       </span>
                       <span className="font-semibold text-indigo-700">
-                        ðŸ‘· {mandor.activeTukangCount} Tukang Aktif
+                        👷 {mandor.activeTukangCount} Tukang Aktif
                       </span>
                     </div>
                     <div className="pt-0.5">
@@ -279,7 +282,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                   </div>
 
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    âš™ï¸ <strong>Fokus Lapangan:</strong> {mandor.currentFocus}
+                    ⚙️ <strong>Fokus Lapangan:</strong> {mandor.currentFocus}
                   </p>
 
                   {/* Action Button */}

@@ -84,6 +84,7 @@ export function AdminSettingsModal({ isOpen, onClose }: AdminSettingsModalProps)
           </div>
           <button
             onClick={onClose}
+            aria-label="Tutup panel"
             className="p-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600"
           >
             <X className="w-4 h-4" />
