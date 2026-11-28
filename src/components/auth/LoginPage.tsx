@@ -145,7 +145,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                           {owner.name}
                         </h3>
                         <p className="text-[11px] text-slate-500">
-                          {owner.profession} â€¢ {owner.age} thn
+                          {owner.profession} • {owner.age} thn
                         </p>
                       </div>
                     </div>
@@ -177,12 +177,12 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                     <div className="flex items-center gap-1 text-[11px] text-slate-500">
                       <MapPin className="w-3 h-3 text-slate-400" />
                       <span>{owner.location}</span>
-                      <span>â€¢ Pelaksana: {owner.assignedMandor}</span>
+                      <span>• Pelaksana: {owner.assignedMandor}</span>
                     </div>
                   </div>
 
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    ðŸ’¡ <strong>Studi Kasus:</strong> {owner.description}
+                    💡 <strong>Studi Kasus:</strong> {owner.description}
                   </p>
 
                   {/* Action Button */}
@@ -242,7 +242,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                           {mandor.name}
                         </h3>
                         <p className="text-[11px] text-slate-500">
-                          Pengalaman {mandor.yearsExperience} thn â€¢ {mandor.specialty}
+                          Pengalaman {mandor.yearsExperience} thn • {mandor.specialty}
                         </p>
                       </div>
                     </div>
