@@ -569,6 +569,17 @@ export function dispatchProjectAction(action: ProjectAction): {
     }
 
     case 'VERIFY_PUNCH_ITEM': {
+      const target = currentProject.punchList.find(
+        (p) => p.id === action.punchId
+      );
+      if (!target) {
+        throw new Error('Item komplain tidak ditemukan.');
+      }
+      if (target.status !== 'FIXED_BY_CONTRACTOR' || !target.fixedPhotoUrl) {
+        throw new Error(
+          'Komplain belum dapat ditutup: mandor/kontraktor belum mengunggah foto bukti perbaikan.'
+        );
+      }
       currentProject = {
         ...currentProject,
         punchList: currentProject.punchList.map((p) =>
@@ -643,6 +654,9 @@ export function dispatchProjectAction(action: ProjectAction): {
     }
 
     case 'RECORD_WORKER_KASBON': {
+      if (!Number.isFinite(action.amount) || action.amount <= 0) {
+        throw new Error('Nominal kasbon harus lebih besar dari 0.');
+      }
       const workers = (currentProject.workers || []).map((w) =>
         w.id === action.workerId
           ? { ...w, kasbonAmount: w.kasbonAmount + action.amount }
@@ -653,6 +667,13 @@ export function dispatchProjectAction(action: ProjectAction): {
     }
 
     case 'UPDATE_WORKER_ATTENDANCE': {
+      if (
+        !Number.isInteger(action.daysWorked) ||
+        action.daysWorked < 0 ||
+        action.daysWorked > 31
+      ) {
+        throw new Error('Jumlah hari kerja harus bilangan bulat 0–31.');
+      }
       const workers = (currentProject.workers || []).map((w) =>
         w.id === action.workerId ? { ...w, daysWorked: action.daysWorked } : w
       );

@@ -229,6 +229,7 @@ export function OpnameCalculatorModal({
           </div>
           <button
             onClick={onClose}
+            aria-label="Tutup"
             className="p-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600"
           >
             <X className="w-4 h-4" />

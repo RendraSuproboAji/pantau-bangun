@@ -3,6 +3,7 @@
 import React from 'react';
 import { Sparkles, Calendar, CheckCircle2 } from 'lucide-react';
 import { DailyStory } from '@/domain/types';
+import { SafeImage } from '@/components/ui/SafeImage';
 
 interface DailyStoryDigestProps {
   stories: DailyStory[];
@@ -30,7 +31,7 @@ export function DailyStoryDigest({ stories }: DailyStoryDigestProps) {
 
       {/* Hero Curated Photo */}
       <div className="relative h-44 w-full rounded-xl overflow-hidden shadow-inner bg-slate-800">
-        <img
+        <SafeImage
           src={currentStory.afterPhotoUrl}
           alt={currentStory.title}
           className="w-full h-full object-cover"

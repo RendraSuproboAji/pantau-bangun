@@ -339,7 +339,7 @@ export function createOnTrackScenario(): Project {
 
   return {
     id: projectId,
-    name: 'Rumah Tinggal Pak Hendra - Grand Galaxy City',
+    name: 'Rumah Pertama Pak Dedy - Grand Galaxy City',
     contractType: 'HYBRID',
     initialBudget: totalBudget,
     approvedAddendumAmount: 0,
@@ -822,7 +822,7 @@ export function createCostOverrunScenario(): Project {
 
   return {
     id: projectId,
-    name: 'Rumah Modern BSD - Ibu Sheila (Cost Overrun Finishing)',
+    name: 'Rumah Modern BSD - Ibu Susi (Cost Overrun Finishing)',
     contractType: 'COST_PLUS',
     initialBudget: totalBudget,
     approvedAddendumAmount: 0,

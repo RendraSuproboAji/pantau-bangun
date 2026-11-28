@@ -419,12 +419,18 @@ export default function PantauBangunPage() {
         </div>
 
         {/* ERROR BANNER */}
+        {/* Toast melayang di atas bottom nav & modal agar selalu terlihat di ponsel */}
         {errorBanner && (
-          <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start justify-between gap-2">
+          <div
+            role="alert"
+            data-testid="error-toast"
+            className="fixed left-4 right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[70] max-w-lg mx-auto p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start justify-between gap-2 shadow-lg"
+          >
             <span>⚠️  {errorBanner}</span>
             <button
               onClick={() => setErrorBanner(null)}
-              className="text-rose-500 font-bold"
+              aria-label="Tutup pesan"
+              className="text-rose-500 font-bold px-1"
             >
               ✕
             </button>
@@ -980,7 +986,7 @@ export default function PantauBangunPage() {
                     : 'text-slate-600'
                 }`}
               >
-                Ââ€  Termin ({project.termins.length})
+                📑 Termin ({project.termins.length})
               </button>
               <button
                 onClick={() => setFinanceSubTab('PAYROLL')}
@@ -1126,9 +1132,13 @@ export default function PantauBangunPage() {
                                 terminId: t.id,
                               })
                             }
-                            className="whitespace-nowrap px-3 py-1.5 bg-indigo-600 text-white rounded-xl font-semibold"
+                            className={`whitespace-nowrap px-3 py-1.5 rounded-xl font-semibold ${
+                              t.status === 'CLAIMABLE'
+                                ? 'bg-indigo-600 text-white'
+                                : 'bg-white text-slate-500 border border-slate-300'
+                            }`}
                           >
-                            {t.status === 'CLAIMABLE' ? 'Ajukan Klaim' : 'Uji Klaim'}
+                            {t.status === 'CLAIMABLE' ? 'Ajukan Klaim' : '🔒 Uji Klaim'}
                           </button>
                         )}
                       </div>
@@ -1272,6 +1282,16 @@ export default function PantauBangunPage() {
                           {item.areaLocation} • Status:{' '}
                           <strong>{item.status}</strong>
                         </p>
+                        {item.fixedPhotoUrl && (
+                          <a
+                            href={item.fixedPhotoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[11px] text-indigo-600 underline font-medium"
+                          >
+                            Lihat foto perbaikan
+                          </a>
+                        )}
                       </div>
                       {role === 'MANDOR' && item.status === 'OPEN' && (
                         <button
@@ -1288,8 +1308,13 @@ export default function PantauBangunPage() {
                           Upload Perbaikan
                         </button>
                       )}
+                      {role === 'OWNER' && item.status === 'OPEN' && (
+                        <span className="shrink-0 px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold text-[11px]">
+                          Menunggu perbaikan
+                        </span>
+                      )}
                       {role === 'OWNER' &&
-                        item.status !== 'VERIFIED_CLOSED' && (
+                        item.status === 'FIXED_BY_CONTRACTOR' && (
                           <button
                             onClick={() =>
                               sendAction({
@@ -1332,7 +1357,8 @@ export default function PantauBangunPage() {
                   setShowQuickModal(false);
                   setMandorQuickAction('MENU');
                 }}
-                className="p-1 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200"
+                aria-label="Tutup"
+                className="p-2 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1667,7 +1693,7 @@ export default function PantauBangunPage() {
       />
 
       {/* ==================== BALE-STYLE FIXED BOTTOM NAVIGATION BAR ==================== */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
         <div className="max-w-lg mx-auto grid grid-cols-5 items-center h-16 px-2">
           {/* Tab 1: Beranda */}
           <button

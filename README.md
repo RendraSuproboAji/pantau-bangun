@@ -5,7 +5,8 @@
 ![Next.js 15](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript 5.6](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)
-![Vitest](https://img.shields.io/badge/Tests-30%2F30%20Passing-22C55E?logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Tests-34%2F34%20Passing-22C55E?logo=vitest&logoColor=white)
+![E2E Mobile](https://img.shields.io/badge/E2E%20Playwright-34%2F34%20Mobile-2EAD33?logo=playwright&logoColor=white)
 ![UML 2.0+](https://img.shields.io/badge/UML-2.0%2B%20(14%20Diagrams)-6366F1)
 
 **Pantau Bangun** adalah aplikasi web *mobile-first* berbasis **Next.js 15 + TypeScript** yang dirancang untuk membantu **Pemilik Rumah (*Homeowner*)** mengawasi pembangunan atau renovasi rumah secara transparan, objektif, dan terukur — mengintegrasikan **WBS & AHSP standar SNI/PUPR**, **Inspektur AI Vision (VLM)**, **Early Warning System (EWS) Amortisasi DP**, **Gatekeeper Pembayaran Termin**, serta **Pengunci Dana Retensi 5% berbasis Punch List**.
@@ -165,6 +166,7 @@ Dokumentasi rekayasa perangkat lunak lengkap tersedia di folder [`docs/`](docs/)
 | **[03 - Behavioral UML 2.0+ Diagrams](docs/03-behavioral-diagrams.md)** | 5 Sequence Diagrams (`loop`, `par`, `opt`, `alt`, `critical`), 2 Communication Diagrams, 5 State Machine Diagrams, Timing Diagram, Kurva-S, & Kurva Realisasi Biaya |
 | **[04 - Aturan Bisnis, Formula EVM, & Matriks RBAC](docs/04-aturan-bisnis-dan-metrik.md)** | Formula Progres Tertimbang & EVM (`SPI`/`CPI`), 6 Aturan Bisnis Kunci (`BR-01`–`BR-06`), Matriks RBAC, & Persyaratan Non-Fungsional |
 | **[05 - Laporan Validasi terhadap Platform Aktual](docs/05-laporan-validasi-platform.md)** | Audit *Gap Analysis* antara dokumentasi awal dengan kode sumber aktual Next.js 15 + TypeScript (`As-Is` vs `To-Be`) |
+| **[06 - Review Ulang, Uji E2E, & Audit Mobile-First](docs/06-review-e2e-mobile-first.md)** | Temuan & perbaikan bug hasil review (Nov 2026), cakupan uji E2E Playwright di 2 profil ponsel (Android 412 px & 375 px), galeri 26 screenshot alur Owner & Mandor, serta daftar celah yang belum ditangani (RBAC server, penyimpanan API key, persistensi). |
 
 ---
 
@@ -196,7 +198,7 @@ Aplikasi dapat diakses pada `http://localhost:3000`.
 ### Pengujian & Build Produksi
 
 ```bash
-# Jalankan seluruh 30 unit & workflow tests (Vitest)
+# Jalankan seluruh 34 unit & workflow tests (Vitest)
 npm test
 
 # Validasi tipe TypeScript
@@ -204,7 +206,13 @@ npx tsc --noEmit
 
 # Build produksi Next.js
 npm run build
+
+# Uji end-to-end mobile (Playwright: Pixel 7 & iPhone SE) — butuh build terlebih dulu
+# Screenshot hasil uji otomatis tersimpan ke docs/screenshots/ (dan docs/screenshots/small/)
+npm run test:e2e
 ```
+
+Hasil review, cakupan E2E, dan galeri screenshot lengkap: **[docs/06-review-e2e-mobile-first.md](docs/06-review-e2e-mobile-first.md)**.
 
 ---
 
@@ -213,12 +221,14 @@ npm run build
 ```text
 pantau-bangun/
 ├── docs/                           # Dokumentasi UML 2.0+ lengkap & screenshot
-│   ├── screenshots/                # 6 tangkapan layar aplikasi aktual
+│   ├── screenshots/                # Tangkapan layar aplikasi (hasil uji E2E + small/ 375 px)
 │   ├── 01-overview-dan-use-case.md
 │   ├── 02-structural-diagrams.md
 │   ├── 03-behavioral-diagrams.md
 │   ├── 04-aturan-bisnis-dan-metrik.md
-│   └── 05-laporan-validasi-platform.md
+│   ├── 05-laporan-validasi-platform.md
+│   └── 06-review-e2e-mobile-first.md
+├── e2e/                            # Uji end-to-end mobile (Playwright)
 ├── src/
 │   ├── app/
 │   │   ├── api/
@@ -230,8 +240,9 @@ pantau-bangun/
 │   │   ├── auth/                   # LoginPage (4 Owner & 4 Mandor Personas)
 │   │   ├── charts/                 # SCurveChart, BudgetVsActualChart, KpiMetricsGrid
 │   │   ├── mandor/                 # OpnameCalculatorModal, DailySiteLogCard, Payroll, SOS
-│   │   └── owner/                  # DailyStoryDigest, MaterialSelectionSheet
+│   │   ├── owner/                  # DailyStoryDigest, MaterialSelectionSheet
+│   │   └── ui/                     # SafeImage (gambar dengan fallback)
 │   ├── domain/                     # Pure TypeScript Domain Engines (WBS, EWS, Gatekeeper)
 │   └── lib/                        # In-memory store & client image compressor (300 KB)
-└── tests/                          # 10 test suites (30 tests passing dengan Vitest)
+└── tests/                          # 11 test suites (34 tests passing dengan Vitest)
 ```
